@@ -8,34 +8,34 @@ welcome to my world.
 
 ### Initialise
 ```sh
-npm i
+bun i
 ```
 ### Initialise Houdini
 ```sh
-npm init:houdini
+bun run init:gql
 ```
 
 ### Generate Houdini types or whatever..idk
 ```sh
-npm generate:houdini
+bun run generate:gql
 ```
 
 ## Run It
 
 ```sh
-npm run launch
+bun run launch
 ```
 
 ## Build It
 
 ```sh
-npm run build
+bun run build
 ```
 
 ## Preview
 
 ```sh
-npm run preview
+bun run preview
 ```
 
 > To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.
