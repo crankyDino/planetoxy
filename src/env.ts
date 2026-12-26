@@ -7,6 +7,7 @@ export const variables = defineEnvVars({
 	SANITY_API_KEY: { static: true },
 	SANITY_APP_ID: { static: true },
 	MOONBASE_URL: { static: true },
+	MOONBASE_API_KEY: { static: true },
 	PUBLIC_DH: { public: true, static: true },
 	PUBLIC_GH: { public: true, static: true },
 	PUBLIC_IG: { public: true, static: true },

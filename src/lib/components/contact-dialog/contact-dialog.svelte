@@ -11,6 +11,7 @@
     type TDialogState,
   } from "#lib/handlers/dialog.handler/dialog.handler.ts";
   import { initForm } from "#lib/handlers/form.handler/form.handler.ts";
+  import { EMAIL_LIMITS } from "#lib/shared/email-limits.ts";
 
   let { variant = "chat" }: { variant?: TContactVariant } = $props();
 
@@ -124,6 +125,7 @@
         id="{prefix}Email"
         type="email"
         name="email"
+        maxlength={EMAIL_LIMITS.email}
         class="border-dh-black pointer-events-auto border-2 px-4 py-2"
         required
       />
@@ -186,8 +188,7 @@
             onkeydown={(k) => {
               if (k.key === "Enter") {
                 k.preventDefault();
-                if (reason && reason.value != "") {
-                  chips.createChip(reason.value);
+                if (reason && chips.createChip(reason.value)) {
                   reason.value = "";
                 }
               }
@@ -198,6 +199,7 @@
             id="hmuReason"
             type="text"
             name="Reason"
+            maxlength={EMAIL_LIMITS.reason}
             class="pointer-events-auto w-fit pl-1 focus-visible:outline-none"
           />
         </div>
