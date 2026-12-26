@@ -10,6 +10,7 @@
   let { data }: Props<PageData> = $props();
 
   let dialog: any;
+  let cvDialog: any;
 
   let carouselContent = $state(Array<ICarouselItem>());
 
@@ -144,6 +145,8 @@
     </div>
 
     <button
+      onclick={() => cvDialog.open()}
+      id="btnOpenCvForm"
       class="btn bg-dh-orange border-dh-orange text-dh-white border-[3px]"
     >
       Request CV
@@ -199,3 +202,4 @@
 <section class="grid grid-rows-1 py-12"></section>
 
 <ContactDialog bind:this={dialog} />
+<ContactDialog bind:this={cvDialog} variant="cv" />
