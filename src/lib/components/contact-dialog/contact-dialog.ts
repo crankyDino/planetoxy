@@ -28,33 +28,40 @@ export function reset(form: HTMLFormElement): void {
   chips.clear();
 }
 
-export function submitHitMeUp(form: HTMLFormElement, dialog: HTMLDialogElement): void {
-  validateForm(form, async (isValid) => {
+export type TContactVariant = "chat" | "cv";
 
-    console.log("huh");
-    if (!isValid) { return; }
-    const { err, payload } = buildEmail(form);
+export function bindSubmit(form: HTMLFormElement, dialog: HTMLDialogElement, variant: TContactVariant): void {
+  let _sending = false;
+
+  validateForm(form, async (isValid) => {
+    if (!isValid || _sending) { return; }
+    const { err, payload } = buildEmail(form, variant);
     if (err) {
       console.warn(err);
       return;
     }
 
-    const res = await fetch('/api/email', {
-      method: 'POST',
-      body: JSON.stringify(payload),
-      headers: { 'Content-Type': 'application/json' }
-    });
+    _sending = true;
+    try {
+      const res = await fetch('/api/email', {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json' }
+      });
 
-    const { status } = await res.json();
-    console.log(status);
+      const { status } = await res.json();
+      console.log(status);
 
-    if (status !== 200) {
-      console.warn("Failed to send email");
+      if (status !== 200) {
+        console.warn("Failed to send email");
 
-      return;
+        return;
+      }
+
+      dialogState().close(dialog, form);
+    } finally {
+      _sending = false;
     }
-
-    dialogState().close(dialog, form);
   })
 }
 
@@ -63,12 +70,13 @@ export function submitHitMeUp(form: HTMLFormElement, dialog: HTMLDialogElement):
  * @param {HTMLFormElement}form 
  * @returns 
  */
-function buildEmail(form: HTMLFormElement): { err: string | null; payload: IEmail | null } {
+function buildEmail(form: HTMLFormElement, variant: TContactVariant): { err: string | null; payload: IEmail | null } {
   const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input,textarea"));
   let fullname: IFullname = { firstname: "", lastname: "" };
   let contacts: IContact = { email: `${PUBLIC_EMAILTO}`, fullname: { firstname: "you", lastname: "yourself" } };
   let payload: IEmail = { contacts: [], message: "", subject: "", template: "" };
   let email: string = "";
+  let company: string = "";
 
   if (!controls) {
     return { err: "No controls found", payload: null };
@@ -95,6 +103,11 @@ function buildEmail(form: HTMLFormElement): { err: string | null; payload: IEmai
           email = control.value
           break;
         }
+      case "company":
+        {
+          company = control.value.trim()
+          break;
+        }
       case "reason":
         {
           payload.subject = `${Array.from(reasons.values()).join(", ")}`
@@ -107,6 +120,11 @@ function buildEmail(form: HTMLFormElement): { err: string | null; payload: IEmai
         }
     }
   })
+
+  if (variant === "cv") {
+    payload.subject = `cv-request - ${company}`;
+    payload.message = `Company: ${company}<br>Reason: ${payload.message}`;
+  }
 
   payload.contacts = [contacts];
   payload.template = buildTemplate(`${fullname.firstname} ${fullname.lastname}`, email, payload.message, payload.subject);
