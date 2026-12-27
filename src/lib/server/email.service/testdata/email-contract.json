@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "chat",
+    "firstname": "Test",
+    "lastname": "User",
+    "email": "test@example.com",
+    "company": "",
+    "reasons": ["hello", "work"],
+    "message": "line one\nline two"
+  },
+  {
+    "kind": "cv",
+    "firstname": "Test",
+    "lastname": "User",
+    "email": "test@example.com",
+    "company": "Test Co",
+    "reasons": [],
+    "message": "Hiring"
+  }
+]

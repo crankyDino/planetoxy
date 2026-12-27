@@ -14,12 +14,14 @@
         "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
         "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
         "lint": "eslint .",
+        "test": "bun test src",
         "init:gql": "bunx houdini@next init",
         "generate:gql": "bunx houdini generate",
         "pull:gql": "bun --env-file=.env houdini pull-schema"
     },
     "devDependencies": {
-        "@sveltejs/adapter-node": "^6.0.0",        
+        "@eslint/js": "^10",
+        "@sveltejs/adapter-node": "^6.0.0",
         "@sveltejs/kit": ">=3.1.1",
         "@sveltejs/vite-plugin-svelte": "^7.3.0",
         "@types/bun": "^1.4.2",
