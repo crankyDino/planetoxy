@@ -10,6 +10,7 @@
   let { data }: Props<PageData> = $props();
 
   let dialog: any;
+  let cvDialog: any;
 
   let carouselContent = $state(Array<ICarouselItem>());
 
@@ -115,9 +116,10 @@
       class="paragraph font-space-mono mb-2 text-justify first-letter:text-[2rem] first-letter:font-bold before:w-8 md:mt-auto! md:w-11/12 md:text-start lg:w-3/5"
     >
       I am a self-taught Web Developer, Graphic Designer and Videographer from
-      South Africa. I also enjoy playing around with Machine Learning and
-      Blockchain technologies. I made this website using vanilla HTML/CSS &
-      Javascript.
+      South Africa. I enjoy experimenting with new technologies 
+      across cloud & self-hosted infrastructure, and exploring cyber security topics.
+      My goal for 2027 is to finally put my esp32 to use 
+      and get my hand dirty with some hardware projects for my smart home build.
     </p>
 
     <div class="skills mb-1 w-full">
@@ -143,6 +145,8 @@
     </div>
 
     <button
+      onclick={() => cvDialog.open()}
+      id="btnOpenCvForm"
       class="btn bg-dh-orange border-dh-orange text-dh-white border-[3px]"
     >
       Request CV
@@ -198,3 +202,4 @@
 <section class="grid grid-rows-1 py-12"></section>
 
 <ContactDialog bind:this={dialog} />
+<ContactDialog bind:this={cvDialog} variant="cv" />

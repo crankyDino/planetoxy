@@ -37,5 +37,3 @@ bun run build
 ```sh
 bun run preview
 ```
-
-> To deploy your app, you may need to install an [adapter](https://kit.svelte.dev/docs/adapters) for your target environment.

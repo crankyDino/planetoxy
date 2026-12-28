@@ -51,9 +51,7 @@ export function validateForm(form: HTMLFormElement, callback?: (isValid: boolean
 
         //validate all form groups
         const formGroups = Array.from(form.querySelectorAll(".form__group"))
-        formGroups.forEach((group) => {
-            isValid = validateFormGroup(group)
-        })
+        isValid = formGroups.map(validateFormGroup).every(Boolean)
 
         if (callback) { callback(isValid); }
     }

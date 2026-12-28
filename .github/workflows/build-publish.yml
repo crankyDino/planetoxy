@@ -8,7 +8,11 @@ on:
   workflow_dispatch:
 
 jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
   build-deploy:
+    needs: test
     runs-on: self-hosted
     timeout-minutes: 20
     environment: prod
@@ -27,6 +31,7 @@ jobs:
       SANITY_API_KEY: ${{ secrets.SANITY_API_KEY }}
       SANITY_APP_ID: ${{ secrets.SANITY_APP_ID }}
       MOONBASE_URL: ${{ secrets.MOONBASE_URL }}
+      MOONBASE_API_KEY: ${{ secrets.MOONBASE_API_KEY }}
       HOMEWORLD_URL: ${{ secrets.HOMEWORLD_URL }}
 
     steps:
@@ -61,7 +66,10 @@ jobs:
           SANITY_API_KEY=$SANITY_API_KEY
           SANITY_APP_ID=$SANITY_APP_ID
           MOONBASE_URL=$MOONBASE_URL
+          MOONBASE_API_KEY=$MOONBASE_API_KEY
           HOMEWORLD_URL=$HOMEWORLD_URL
+          ADDRESS_HEADER=x-forwarded-for
+          XFF_DEPTH=1
           EOF
           printf "import('./index.js')" > /var/www/html/planetoxy/start.cjs
           pm2 delete planetoxy 2>/dev/null || true

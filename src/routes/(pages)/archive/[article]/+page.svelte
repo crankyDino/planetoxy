@@ -157,7 +157,7 @@
       {/if}
 
       {#if $Article.data?.allArticle[0].links}
-        <ul class=" w-fit gap-x-4 sm:grid sm:grid-flow-col">
+        <ul class="m-auto w-fit gap-x-4 sm:grid sm:grid-flow-col md:mr-px">
           {#each $Article.data?.allArticle[0].links as link}
             <li>
               <a target="_blank" href={link?.url}>
