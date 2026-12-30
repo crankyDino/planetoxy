@@ -84,12 +84,13 @@
         <div
           class="tags letter--spacing--md font-quirkyrobot text-dh-orange flex !gap-x-3 text-[.9em]"
         >
-          {#each data.metadata.tags as tag}
+          {#each data.metadata.tags as tag (tag)}
             <span class="surface-4">&num;{tag}</span>
           {/each}
         </div>
       </hgroup>
       <div class="prose flex flex-col gap-y-6">
+        <!-- eslint-disable-next-line svelte/no-at-html-tags -->
         {@html data.content}
       </div>
     </article>

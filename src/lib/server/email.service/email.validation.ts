@@ -1,7 +1,7 @@
 import { EMAIL_LIMITS } from "../../shared/email-limits.js";
 import type { IEmail } from "../../models/email-payload.model.js";
 
-const EMAIL_PATTERN = /^[^\s@<>(),;:"\[\]\\]+@[^\s@<>(),;:"\[\]\\]+$/;
+const EMAIL_PATTERN = /^[^\s@<>(),;:"[\]\\]+@[^\s@<>(),;:"[\]\\]+$/;
 const CONTROL_CHARS = /\p{Cc}/u;
 
 /** Rebuilds the payload from known fields. Returns null on bad input. */

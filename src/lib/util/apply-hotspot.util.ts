@@ -2,10 +2,17 @@
  * TODO: figure out a better method than setTimeout
 */
 // const centerHotspot =(node?: HTMLElement) => {
+interface IHotspotImage {
+    banner?: {
+        asset?: { url?: string };
+        hotspot?: { x: number; y: number; width: number; height: number };
+    };
+}
+
 export
-    const centerHotspot = <T extends HTMLElement>(node: T, image: any) => {
+    const centerHotspot = <T extends HTMLElement>(node: T, image: IHotspotImage) => {
         const img = new Image();
-        img.src = image.banner?.asset?.url!;
+        img.src = image.banner?.asset?.url ?? "";
         img.onload = () => {
             const imageWidth = img.naturalWidth;
             const imageHeight = img.naturalHeight;
@@ -23,10 +30,10 @@ export
         };
     };
 
-function applyHotSpot<T extends HTMLElement>(_node: T, image: any, args: any): string {
+function applyHotSpot<T extends HTMLElement>(_node: T, image: IHotspotImage, args: Record<string, number>): string {
     // let x = setTimeout(() => {
-    if (_node && image.banner?.hotspot!) {
-        let { width, height, x, y } = image.banner.hotspot!;
+    if (_node && image.banner?.hotspot) {
+        const { y } = image.banner.hotspot!;
         // console.log(banner);
         // console.log(args);
         console.log(image.banner);
@@ -109,33 +116,18 @@ function applyHotSpot<T extends HTMLElement>(_node: T, image: any, args: any): s
         const containerHeight = _node.offsetHeight;
         const imageAR = args["imageWidth"] / args["imageHeight"];
         const containerAR = containerWidth / containerHeight;
-        const aspectRatioDiff = imageAR / containerAR;
-        // optional adjustment factor — tweak to taste or tune for perfection
-        const verticalBias = Math.min(
-            Math.max((aspectRatioDiff - 1) * 0.5, -1),
-            1
-        );
 
         // Bias the offsetY slightly to counter "too high" look
         const scale = containerWidth / args["imageHeight"];
 
         // Scaled image height
         const scaledImageHeight = args["imageHeight"] * scale;
-        const imageOffsetY = (args["imageHeight"] - containerHeight) / 2;
         // Since background-size is 100%, image scales to container
-        const hotspotX = image.banner.hotspot.x! * containerWidth;
         const hotspotY = image.banner.hotspot.y! * scaledImageHeight;
 
-        const offsetX = containerWidth / 2 - hotspotX;
         const offsetY = containerHeight / 2 - hotspotY;
-        const adjustedOffsetY = offsetY + verticalBias * 0.2 * containerHeight; // or scale it more
         console.log(offsetY);
 
-        // const pos =
-        //   (args["imageHeight"]! * _article.banner.hotspot.height!) /
-        //   Math.floor(args["imageHeight"]! / args["containerHeight"]!);
-        const pos = `0 ${adjustedOffsetY}px`;
-        // return pos;
         if (imageAR < containerAR) {
             // Very tall image → maybe reduce offsetY slightly
             return `0 ${offsetY + 0.1 * containerHeight}px`;

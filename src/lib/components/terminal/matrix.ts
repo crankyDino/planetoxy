@@ -1,6 +1,6 @@
 export function rain(canvas: HTMLCanvasElement): void {
     // Initializing the canvas
-    let ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d');
 
     if (!ctx) {
         return;
@@ -11,16 +11,16 @@ export function rain(canvas: HTMLCanvasElement): void {
     canvas.height = document.querySelector("body")!.clientHeight;
 
     // Setting up the letters
-    let letters: string = 'ABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDYJHTFJHFGHIJKLMNOPQRSTUVXYZAB4675376584597^()*&^$^#&^%$*^&(%^&#^$#%%*&^(*&%&764547860896-=-=\][]]]\[./,..21027*//02651CDEFGHIJKLMNOPQRSTUVXYZ';
-    let lettersArr: Array<string> = letters.split('');
+    const letters: string = 'ABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDEFGHIJKLMNOPQRSTUVXYZABCDYJHTFJHFGHIJKLMNOPQRSTUVXYZAB4675376584597^()*&^$^#&^%$*^&(%^&#^$#%%*&^(*&%&764547860896-=-=][]]][./,..21027*//02651CDEFGHIJKLMNOPQRSTUVXYZ';
+    const lettersArr: Array<string> = letters.split('');
 
     // Setting up the columns
-    var fontSize = 10,
+    const fontSize = 10,
         columns = canvas.width / fontSize;
 
     // Setting up the drops
-    let drops: Array<any> = [];
-    for (var i = 0; i < columns; i++) {
+    const drops: Array<number> = [];
+    for (let i = 0; i < columns; i++) {
         drops[i] = 1;
     }
 
@@ -29,8 +29,8 @@ export function rain(canvas: HTMLCanvasElement): void {
         ctx!.fillStyle = 'rgba(0, 0, 0, .1)';
         ctx!.fillRect(0, 0, canvas.width, canvas.height);
 
-        for (var i = 0; i < drops.length; i++) {
-            var text = lettersArr[Math.floor(Math.random() * lettersArr.length)];
+        for (let i = 0; i < drops.length; i++) {
+            const text = lettersArr[Math.floor(Math.random() * lettersArr.length)];
             ctx!.fillStyle = '#0f0';
             ctx!.fillText(text, i * fontSize, drops[i] * fontSize);
             drops[i]++;
@@ -62,8 +62,8 @@ export function blockHoverEffect(): void {
 
 
 
-let looper: number
-function loop(func: Function, duration: number = 33) {
+let looper: ReturnType<typeof setInterval>
+function loop(func: () => void, duration: number = 33) {
     looper = setInterval(func, duration);
 }
 

@@ -3,14 +3,15 @@
   import ContactDialog from "#lib/components/contact-dialog/contact-dialog.svelte";
   import { onMount } from "svelte";
   import Terminal from "../../lib/components/terminal/terminal.svelte";
+  // @ts-expect-error — see DOCS/ci.md
   import type { PageData } from "./$houdini";
   import type { Props } from "#lib/models/prop.model.ts";
   import Carousel from "#lib/components/carousel/carousel.svelte";
 
   let { data }: Props<PageData> = $props();
 
-  let dialog: any;
-  let cvDialog: any;
+  let dialog: ContactDialog;
+  let cvDialog: ContactDialog;
 
   let carouselContent = $state(Array<ICarouselItem>());
 
@@ -36,7 +37,9 @@
     }
 
     carouselContent = ($PortfolioCarousel.data.allCarousel[0].media ?? [])
+      // @ts-expect-error — see DOCS/ci.md
       .filter((item): item is NonNullable<typeof item> => item !== null)
+      // @ts-expect-error — see DOCS/ci.md
       .map((item): ICarouselItem => ({
         title: item.title!,
         description: item.description!,

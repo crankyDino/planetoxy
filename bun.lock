@@ -1,6 +1,6 @@
 {
   "lockfileVersion": 1,
-  "configVersion": 0,
+  "configVersion": 1,
   "workspaces": {
     "": {
       "name": "planet-oxy",
@@ -13,6 +13,7 @@
         "marked-highlight": "^2.2.4",
       },
       "devDependencies": {
+        "@eslint/js": "^10",
         "@sveltejs/adapter-node": "^6.0.0",
         "@sveltejs/kit": ">=3.1.1",
         "@sveltejs/vite-plugin-svelte": "^7.3.0",
@@ -22,8 +23,8 @@
         "eslint": "^10.11.0",
         "eslint-plugin-svelte": "^3.23.0",
         "globals": "^17.12.0",
-        "houdini": "^2.0.11",
-        "houdini-svelte": "^3.0.6",
+        "houdini": "^2.0.13",
+        "houdini-svelte": "^3.0.7",
         "mdsvex": "^0.12.8",
         "prettier": "^3.9.8",
         "prettier-plugin-svelte": "^4.1.1",
@@ -38,6 +39,10 @@
       },
     },
   },
+  "trustedDependencies": [
+    "houdini-svelte",
+    "houdini-core",
+  ],
   "packages": {
     "@babel/helper-string-parser": ["@babel/helper-string-parser@7.29.7", "", {}, "sha512-Pb5ijPrZ89GDH8223L4UP8i6QApWxs04RbPQJTeWDV0/keR2E36MeKnyr6LYmUUvqRRI+Iv87SuF1W6ErINzYw=="],
 
@@ -122,6 +127,8 @@
     "@eslint/config-helpers": ["@eslint/config-helpers@0.7.0", "", { "dependencies": { "@eslint/core": "^1.2.1" } }, "sha512-DObd/KKUsU+FaFv4PLxSRenpXfQWmPXXP3pPZ6/K1PCrMu2vQpMDMuQe/BqYeoLcz8ro0bVDF1RxOJgfVEdhUw=="],
 
     "@eslint/core": ["@eslint/core@1.2.1", "", { "dependencies": { "@types/json-schema": "^7.0.15" } }, "sha512-MwcE1P+AZ4C6DWlpin/OmOA54mmIZ/+xZuJiQd4SyB29oAJjN30UW9wkKNptW2ctp4cEsvhlLY/CsQ1uoHDloQ=="],
+
+    "@eslint/js": ["@eslint/js@10.0.1", "", { "peerDependencies": { "eslint": "^10.0.0" }, "optionalPeers": ["eslint"] }, "sha512-zeR9k5pd4gxjZ0abRoIaxdc7I3nDktoXZk2qOv9gCNWx3mVwEn32VRhyLaRsDiJjTs0xq/T8mfPtyuXu7GWBcA=="],
 
     "@eslint/object-schema": ["@eslint/object-schema@3.0.5", "", {}, "sha512-vqTaUEgxzm+YDSdElad6PiRoX4t8VGDjCtt05zn4nU810UIx/uNEV7/lZJ6KwFThKZOzOxzXy48da+No7HZaMw=="],
 
@@ -541,39 +548,39 @@
 
     "hookified": ["hookified@1.15.1", "", {}, "sha512-MvG/clsADq1GPM2KGo2nyfaWVyn9naPiXrqIe4jYjXNZQt238kWyOGrsyc/DmRAQ+Re6yeo6yX/yoNCG5KAEVg=="],
 
-    "houdini": ["houdini@2.0.11", "", { "dependencies": { "@babel/parser": "^7.29.7", "@clack/prompts": "^1.5.1", "@graphql-tools/merge": "^9.1.9", "@graphql-tools/schema": "^10.0.33", "@types/estree": "^1.0.9", "@types/fs-extra": "^11.0.4", "@ungap/structured-clone": "^1.3.1", "@whatwg-node/server": "^0.11.0", "ast-types": "^0.16.1", "commander": "^15.0.0", "deepmerge": "^4.3.1", "esbuild": "0.28.0", "estree-walker": "^3.0.3", "fs-extra": "^11.3.5", "glob": "^13.0.0", "graphql-yoga": "^5.21.1", "houdini-core": "^2.0.9", "kleur": "^4.1.5", "memfs": "^4.17.2", "minimatch": "^10.2.5", "npx-import": "^1.1.4", "oauth4webapi": "^3.8.6", "recast": "^0.23.11", "sql.js": "^1.14.1", "ws": "^8.21.0" }, "peerDependencies": { "graphql": ">=16", "vite": "^8.0.0" }, "bin": { "houdini": "./build/cmd/index.js" } }, "sha512-rNp0kjyqepi33ShpP+1OXY8QbPemSpdezZmlNe2wAvCdmXc7FNxiRgkPtRjR3tW4PRspZIilH7ruyhg4wikVUA=="],
+    "houdini": ["houdini@2.0.13", "", { "dependencies": { "@babel/parser": "^7.29.7", "@clack/prompts": "^1.5.1", "@graphql-tools/merge": "^9.1.9", "@graphql-tools/schema": "^10.0.33", "@types/estree": "^1.0.9", "@types/fs-extra": "^11.0.4", "@ungap/structured-clone": "^1.3.1", "@whatwg-node/server": "^0.11.0", "ast-types": "^0.16.1", "commander": "^15.0.0", "deepmerge": "^4.3.1", "esbuild": "0.28.0", "estree-walker": "^3.0.3", "fs-extra": "^11.3.5", "glob": "^13.0.0", "graphql-yoga": "^5.21.1", "houdini-core": "^2.0.11", "kleur": "^4.1.5", "memfs": "^4.17.2", "minimatch": "^10.2.5", "npx-import": "^1.1.4", "oauth4webapi": "^3.8.6", "recast": "^0.23.11", "sql.js": "^1.14.1", "ws": "^8.21.0" }, "peerDependencies": { "graphql": ">=16", "vite": "^8.0.0" }, "bin": { "houdini": "./build/cmd/index.js" } }, "sha512-PHlmIiugLHopInKPYFIy167nExyLgKucYg50Yx5wSMpHlKryXge3wTTZ9KrOHfmYrUP/sRKw+9xDUtaRE4xA3Q=="],
 
-    "houdini-core": ["houdini-core@2.0.9", "", { "dependencies": { "@whatwg-node/server": "^0.11.0", "graphql-yoga": "^5.21.1", "minimatch": "^10.2.5" }, "optionalDependencies": { "houdini-core-darwin-arm64": "2.0.9", "houdini-core-darwin-x64": "2.0.9", "houdini-core-linux-arm64": "2.0.9", "houdini-core-linux-x64": "2.0.9", "houdini-core-wasm": "2.0.9", "houdini-core-win32-arm64": "2.0.9", "houdini-core-win32-x64": "2.0.9" }, "bin": { "houdini-core": "bin/houdini-core" } }, "sha512-k3M4OUnwReAbauH0E/Ic+WUJrD93ig9qa2PufbLKKueP59JqWzW38Wj/kzIBb2arEoddXv2BsYrDUAzXhdhVcA=="],
+    "houdini-core": ["houdini-core@2.0.11", "", { "dependencies": { "@whatwg-node/server": "^0.11.0", "graphql-yoga": "^5.21.1", "minimatch": "^10.2.5" }, "optionalDependencies": { "houdini-core-darwin-arm64": "2.0.11", "houdini-core-darwin-x64": "2.0.11", "houdini-core-linux-arm64": "2.0.11", "houdini-core-linux-x64": "2.0.11", "houdini-core-wasm": "2.0.11", "houdini-core-win32-arm64": "2.0.11", "houdini-core-win32-x64": "2.0.11" }, "bin": { "houdini-core": "bin/houdini-core" } }, "sha512-wfBKiH8paPbbmVzgLpHIrllrv8syDi10Syixwah8H0mBrD0sk5BIL8sPiF+nnPkwRQqbgzZs/fmDiievYNsZ7Q=="],
 
-    "houdini-core-darwin-arm64": ["houdini-core-darwin-arm64@2.0.9", "", { "os": "darwin", "cpu": "arm64", "bin": { "houdini-core-darwin-arm64": "bin/houdini-core" } }, "sha512-FpUU4+jTTk0AmBl6uwyoT/KRy+/z8VROor7p7U2KEEHSQ/yVP2qxw6kOli4Gi+T2l41yRO1+T27oDLH7zEQEvw=="],
+    "houdini-core-darwin-arm64": ["houdini-core-darwin-arm64@2.0.11", "", { "os": "darwin", "cpu": "arm64", "bin": { "houdini-core-darwin-arm64": "bin/houdini-core" } }, "sha512-dsADYnK4CL9iyOYjx1AQWpzIot6vNGsucyoCfQsC3p+B7NnCCA5Z2soOQLC+b0jhOsr175vnC8Rqafd6io0hxw=="],
 
-    "houdini-core-darwin-x64": ["houdini-core-darwin-x64@2.0.9", "", { "os": "darwin", "cpu": "x64", "bin": { "houdini-core-darwin-x64": "bin/houdini-core" } }, "sha512-mW0vpWw5OZEKcvD1HiOVPP4wmZ75p3VxzuV6sEuolUpQasmdL26DOc5m39txdWQEwTm0aF6bgHOaD37a09QJlQ=="],
+    "houdini-core-darwin-x64": ["houdini-core-darwin-x64@2.0.11", "", { "os": "darwin", "cpu": "x64", "bin": { "houdini-core-darwin-x64": "bin/houdini-core" } }, "sha512-oqkp0e4/d2f0FGuhxxGjsxsalzNGGXXyt+QQepiLDLTjV7cg6rzLsMxnw7wK0LzthmgamLPfUC0A4d2kM6TySw=="],
 
-    "houdini-core-linux-arm64": ["houdini-core-linux-arm64@2.0.9", "", { "os": "linux", "cpu": "arm64", "bin": { "houdini-core-linux-arm64": "bin/houdini-core" } }, "sha512-bCbJSTMDNfj7E+bYUbnai1earoVkV22oFrt+TrJFKJhFTsmKcBb0+uUKNVPClUNOoodfWw5G5CHn+gNo18Eadg=="],
+    "houdini-core-linux-arm64": ["houdini-core-linux-arm64@2.0.11", "", { "os": "linux", "cpu": "arm64", "bin": { "houdini-core-linux-arm64": "bin/houdini-core" } }, "sha512-6nQScxhharuJOOOCvhxLUygIouiQwYdFMKq+S5zpmD6weq1/fPd28O4Mu801H7n8kB5oT682H49REVKCMYfQmw=="],
 
-    "houdini-core-linux-x64": ["houdini-core-linux-x64@2.0.9", "", { "os": "linux", "cpu": "x64", "bin": { "houdini-core-linux-x64": "bin/houdini-core" } }, "sha512-QDTR/qkNgZcWtFZxk0C5lUg5nBX8NZKX+8/CGLRGBFYbpVOHqjDyY+FQdoSXYk/5ulmX2TiAeJpD5jOIKI9cmA=="],
+    "houdini-core-linux-x64": ["houdini-core-linux-x64@2.0.11", "", { "os": "linux", "cpu": "x64", "bin": { "houdini-core-linux-x64": "bin/houdini-core" } }, "sha512-vkBNl65rEXfBtaT/y2EDqI9S2fhRrna75xlsDHHOOFV6EIiLn+Ft4JvZPIDyLU35nUNwrpoqd9c7nf9KzHW/4A=="],
 
-    "houdini-core-wasm": ["houdini-core-wasm@2.0.9", "", { "os": "none", "cpu": "none", "bin": { "houdini-core-wasm": "bin/houdini-core.wasm" } }, "sha512-Z+AO7JdFPtTHmffbhFOZ3txP2PXFvXjF83KPPI0N9uUPPNKnsrfwowM1YP76Tew/wI7LiJNTy3mgidpMdr/lyQ=="],
+    "houdini-core-wasm": ["houdini-core-wasm@2.0.11", "", { "os": "none", "cpu": "none", "bin": { "houdini-core-wasm": "bin/houdini-core.wasm" } }, "sha512-32jGA+SFuaDBvj8yZ/EplacxQXmkqe5FPEPYOMVPZKvpSrBzWzA3zX5B5zPNaKo31lPNBsKzNxJWlg04O7UNcg=="],
 
-    "houdini-core-win32-arm64": ["houdini-core-win32-arm64@2.0.9", "", { "os": "win32", "cpu": "arm64", "bin": { "houdini-core-win32-arm64": "bin/houdini-core.exe" } }, "sha512-btzCkpTrRcB84HjuRZOuYoJYEKE8gPbiMUzgTyhRdfSUyLFLX431lcRHQpa9HQ3KGvQqI6vcIRF3wTmYp2tXiA=="],
+    "houdini-core-win32-arm64": ["houdini-core-win32-arm64@2.0.11", "", { "os": "win32", "cpu": "arm64", "bin": { "houdini-core-win32-arm64": "bin/houdini-core.exe" } }, "sha512-NQ/t5dJu3ivODMkSE9tOhFxT4vCOO2bkNZJ04Su/6H/6Zf+JzGi/psec+qcSfr4MKQWWj/DVy0FiXINltOrw1w=="],
 
-    "houdini-core-win32-x64": ["houdini-core-win32-x64@2.0.9", "", { "os": "win32", "cpu": "x64", "bin": { "houdini-core-win32-x64": "bin/houdini-core.exe" } }, "sha512-JCXHaXocosqYysKGM7ueoaCjgBIEo4iFG3YKLcGWA1MWahZPJnXRgFLfZrClleb3oUetCRMcakH8nBP6NdfKMA=="],
+    "houdini-core-win32-x64": ["houdini-core-win32-x64@2.0.11", "", { "os": "win32", "cpu": "x64", "bin": { "houdini-core-win32-x64": "bin/houdini-core.exe" } }, "sha512-WMvH9GvESESXgSCz+v+VVuQep0Jd3PFKonCHPLfoBZnBzPgh7HDGBbvOMutQ2QZylff6OEeiNDr4IQByg6F0oA=="],
 
-    "houdini-svelte": ["houdini-svelte@3.0.6", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@sveltejs/kit": "^2.63.0", "estree-walker": "^3.0.3", "rollup": "^4.61.1", "svelte": "^5.56.2", "vite": "^8.0.16" }, "optionalDependencies": { "houdini-svelte-darwin-arm64": "3.0.6", "houdini-svelte-darwin-x64": "3.0.6", "houdini-svelte-linux-arm64": "3.0.6", "houdini-svelte-linux-x64": "3.0.6", "houdini-svelte-wasm": "3.0.6", "houdini-svelte-win32-arm64": "3.0.6", "houdini-svelte-win32-x64": "3.0.6" }, "bin": { "houdini-svelte": "bin/houdini-svelte" } }, "sha512-SJRdMYfwa2FCX7h3ps1Qsshn7S6MO0tp/h7wa3HjkvwAh/4XMj+vrtbQisEJ/k4U7ofOUox9w9PYuk3XVerUYA=="],
+    "houdini-svelte": ["houdini-svelte@3.0.7", "", { "dependencies": { "@jridgewell/sourcemap-codec": "^1.5.0", "@sveltejs/kit": "^2.63.0", "estree-walker": "^3.0.3", "rollup": "^4.61.1", "svelte": "^5.56.2", "vite": "^8.0.16" }, "optionalDependencies": { "houdini-svelte-darwin-arm64": "3.0.7", "houdini-svelte-darwin-x64": "3.0.7", "houdini-svelte-linux-arm64": "3.0.7", "houdini-svelte-linux-x64": "3.0.7", "houdini-svelte-wasm": "3.0.7", "houdini-svelte-win32-arm64": "3.0.7", "houdini-svelte-win32-x64": "3.0.7" }, "bin": { "houdini-svelte": "bin/houdini-svelte" } }, "sha512-WCmEY+xgTPSSu+W90Eg4Fb8AfmNh+tMKZbwzrH6UgOd8GfK8kUwiI8WZ7bn54qYg9Fb1aYAbT70Or0UlFmAteA=="],
 
-    "houdini-svelte-darwin-arm64": ["houdini-svelte-darwin-arm64@3.0.6", "", { "os": "darwin", "cpu": "arm64", "bin": { "houdini-svelte-darwin-arm64": "bin/houdini-svelte" } }, "sha512-Hg+qckAtUhsjqRCHnkiWgqmBoXE/XZMyHc0qvXTjPtxj7aViGAmLuCHFitfN4v8Wlv8yPumHdp+r6bmFJptSQw=="],
+    "houdini-svelte-darwin-arm64": ["houdini-svelte-darwin-arm64@3.0.7", "", { "os": "darwin", "cpu": "arm64", "bin": { "houdini-svelte-darwin-arm64": "bin/houdini-svelte" } }, "sha512-1Aje6ki+yNQcDsUu+uMywUZFtKOCFss5iq7NiCD/y7+vWlulXzRRRx76+RUUIEjRwXjkHzpcVPyFmrngdY7hrw=="],
 
-    "houdini-svelte-darwin-x64": ["houdini-svelte-darwin-x64@3.0.6", "", { "os": "darwin", "cpu": "x64", "bin": { "houdini-svelte-darwin-x64": "bin/houdini-svelte" } }, "sha512-dNs+QUBEp9i6pb8QpeiOO4N+vvEBskjTVxUuaS+3x4qDHi3IJdPX2dCr5126uXEJnAAjbrHGaMYxNncx4HXxdQ=="],
+    "houdini-svelte-darwin-x64": ["houdini-svelte-darwin-x64@3.0.7", "", { "os": "darwin", "cpu": "x64", "bin": { "houdini-svelte-darwin-x64": "bin/houdini-svelte" } }, "sha512-zJZhGoZTlNoG7tOfqaN45+maIr7/DgviaA5doHKwk2SGjg2Aq8HezB9Mxq021hno/ZMthH4Mo+Yrrj3s64LtJw=="],
 
-    "houdini-svelte-linux-arm64": ["houdini-svelte-linux-arm64@3.0.6", "", { "os": "linux", "cpu": "arm64", "bin": { "houdini-svelte-linux-arm64": "bin/houdini-svelte" } }, "sha512-cH8NXcOcbYO5rNX8T101EkqvQR7H4KkvCm6PeeEoMtsHuKqBheJwWWWgMrLaV4t2/2tHspIwOT3pErB5+rtmFQ=="],
+    "houdini-svelte-linux-arm64": ["houdini-svelte-linux-arm64@3.0.7", "", { "os": "linux", "cpu": "arm64", "bin": { "houdini-svelte-linux-arm64": "bin/houdini-svelte" } }, "sha512-IuNrROgXuXThJ//z0VTbOmQfQsZ85vw13Sr2jc6NtW27AVtkA6d/AgOMDUFcQXN1sF6otiYkQRxCP0croxcifg=="],
 
-    "houdini-svelte-linux-x64": ["houdini-svelte-linux-x64@3.0.6", "", { "os": "linux", "cpu": "x64", "bin": { "houdini-svelte-linux-x64": "bin/houdini-svelte" } }, "sha512-5wtLoMYOMpgtqWbN2Sp3B6jqeOivLkp7HED0AmYzbsmA2aGn29cNFoRkrgYllfqn1XTERcd+z1bldtmoSdAF6A=="],
+    "houdini-svelte-linux-x64": ["houdini-svelte-linux-x64@3.0.7", "", { "os": "linux", "cpu": "x64", "bin": { "houdini-svelte-linux-x64": "bin/houdini-svelte" } }, "sha512-xwYS4cw7cvoCvLZ98YzfoKKd35wNofLsN5AzLRv2tvKERsW13kVHWcufpWWNQX9pvcEkA9ekw2B5/LQVH9vTqQ=="],
 
-    "houdini-svelte-wasm": ["houdini-svelte-wasm@3.0.6", "", { "os": "none", "cpu": "none", "bin": { "houdini-svelte-wasm": "bin/houdini-svelte.wasm" } }, "sha512-Owr4I2k2rrTshuvgMeM9OQeiAPnJMJ2sEODcz5lVjdIhVhv4dm90nok7+gYZZ1T+wpupuhhcOv+PNYFEWwalVQ=="],
+    "houdini-svelte-wasm": ["houdini-svelte-wasm@3.0.7", "", { "os": "none", "cpu": "none", "bin": { "houdini-svelte-wasm": "bin/houdini-svelte.wasm" } }, "sha512-lUPFOlFy8IBuM4gbdOCfvpQOd6Yzuc2O0v+b2xRs/e9PGs646bF8GBwKeLJLdhHXPu2CXsiDr1Hx5PFcRvFhFA=="],
 
-    "houdini-svelte-win32-arm64": ["houdini-svelte-win32-arm64@3.0.6", "", { "os": "win32", "cpu": "arm64", "bin": { "houdini-svelte-win32-arm64": "bin/houdini-svelte.exe" } }, "sha512-xUUaJi5qaGhrBpMpiN33OJ+OZ44ItAMgE5H88Z1phu1Lk/9ob54J4uPdc9phY8/qMEM8CrtLP4ax87u9E0I7/Q=="],
+    "houdini-svelte-win32-arm64": ["houdini-svelte-win32-arm64@3.0.7", "", { "os": "win32", "cpu": "arm64", "bin": { "houdini-svelte-win32-arm64": "bin/houdini-svelte.exe" } }, "sha512-m1ILPJDxwVA6EMCEKC4BlmC0/oGWXZ06D7syWik8a83djoXAFwp5uCrrqnEa+3i/ak+MNGKXCsEMnTV/06hmvg=="],
 
-    "houdini-svelte-win32-x64": ["houdini-svelte-win32-x64@3.0.6", "", { "os": "win32", "cpu": "x64", "bin": { "houdini-svelte-win32-x64": "bin/houdini-svelte.exe" } }, "sha512-2xGD9Pl62shPf7key3uTbtI2zYTbyCaJqL40jev0t8LGctnPS0UL5g0UKpolPesVN2+tTYi7iGxUe5bLvRaIvw=="],
+    "houdini-svelte-win32-x64": ["houdini-svelte-win32-x64@3.0.7", "", { "os": "win32", "cpu": "x64", "bin": { "houdini-svelte-win32-x64": "bin/houdini-svelte.exe" } }, "sha512-OV9ILM2torNcoLgknQ/yqJreXb9GWPv7ZRXB3UPy33zhrCpQ4RncXiyfLMOv523ihzrULlji+Gh0ni0IBBiCXA=="],
 
     "human-signals": ["human-signals@3.0.1", "", {}, "sha512-rQLskxnM/5OCldHo+wNXbpVgDn5A17CUoKX+7Sokwaknlq7CdSnphy0W39GU8dw59XiCXmFXDg4fRuckQRKewQ=="],
 

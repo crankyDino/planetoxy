@@ -1,9 +1,14 @@
 import { error } from '@sveltejs/kit';
 
 type TArticle = {
-    metadata: any,
-    content: any,
-    map: any
+    metadata: {
+        title: string,
+        date: string,
+        tags: Array<string>,
+        banner: string,
+    },
+    content: string,
+    map: unknown
 }
 
 /**
@@ -20,7 +25,7 @@ export async function load({ params, fetch }) {
         const article: TArticle = await res.json();
         
         return article
-    } catch (e) {
+    } catch {
         error(404, `Could not find ${params.article}`)
     }
 }

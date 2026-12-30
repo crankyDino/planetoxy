@@ -1,13 +1,12 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import "./terminal.css";
-  import * as e from "../../util/element.util";
   import * as t from "./terminal";
 
   let command: HTMLSpanElement | null = $state(null);
   let terminalContainer: HTMLDivElement | null = $state(null);
 
-  function commandInput(ev: any) {
+  function commandInput(ev: KeyboardEvent) {
     if (!command) {
       return;
     }

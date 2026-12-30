@@ -6,10 +6,7 @@
     bindSubmit,
     type TContactVariant,
   } from "./contact-dialog";
-  import {
-    dialogState,
-    type TDialogState,
-  } from "#lib/handlers/dialog.handler/dialog.handler.ts";
+  import { dialogState } from "#lib/handlers/dialog.handler/dialog.handler.ts";
   import { initForm } from "#lib/handlers/form.handler/form.handler.ts";
   import { EMAIL_LIMITS } from "#lib/shared/email-limits.ts";
 
@@ -18,7 +15,6 @@
   const isCv = $derived(variant === "cv");
   const prefix = $derived(isCv ? "cv" : "hmu");
 
-  let pos: TDialogState = $state("closed");
   let dialog = $state<HTMLDialogElement>();
   let form: HTMLFormElement;
   let reason: HTMLInputElement | null = $state(null);
@@ -48,7 +44,9 @@
   <div
     class="btn__close bg-dh-orange mb-3 flex flex-row justify-between p-3 pr-6"
   >
-    <h3 class="card-title pl-9 font-bold text-white">{isCv ? "Request CV" : "Hit Me Up"}</h3>
+    <h3 class="card-title pl-9 font-bold text-white">
+      {isCv ? "Request CV" : "Hit Me Up"}
+    </h3>
     <button
       onclick={() => (dialog ? dialogState().close(dialog, form) : "")}
       id={isCv ? "btnCloseCvForm" : "btnCloseHmuForm"}
@@ -81,7 +79,7 @@
           type="text"
           id="{prefix}Firstname"
           name="Firstname"
-          class="border-dh-black pointer-events-auto w-full border-2 px-4 py-2"
+          class="border-dh-black pointer-events-auto w-full border-2 px-2 py-2"
           maxlength="20"
           minlength="3"
           required
@@ -94,15 +92,17 @@
         >
       </div>
       <div class="form__group">
-        <label class="text-dh-black text-sm" for="{prefix}Lastname" title="lastname"
-          >Last name<sup>*</sup></label
+        <label
+          class="text-dh-black text-sm"
+          for="{prefix}Lastname"
+          title="lastname">Last name<sup>*</sup></label
         >
         <input
           placeholder="Wayne"
           type="text"
           id="{prefix}Lastname"
           name="Lastname"
-          class="border-dh-black pointer-events-auto w-full border-2 px-4 py-2"
+          class="border-dh-black pointer-events-auto w-full border-2 px-2 py-2"
           maxlength="20"
           minlength="3"
           required
@@ -126,7 +126,7 @@
         type="email"
         name="email"
         maxlength={EMAIL_LIMITS.email}
-        class="border-dh-black pointer-events-auto border-2 px-4 py-2"
+        class="border-dh-black pointer-events-auto border-2 px-2 py-2"
         required
       />
       <small
@@ -147,7 +147,7 @@
           id="cvCompany"
           type="text"
           name="Company"
-          class="border-dh-black pointer-events-auto border-2 px-4 py-2"
+          class="border-dh-black pointer-events-auto border-2 px-2 py-2"
           maxlength="50"
           required
         />
@@ -163,12 +163,11 @@
         <label class="text-dh-black text-sm" for="hmuReason" title="reason"
           >Reason</label
         >
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
         <div
           id="hmuReasonList"
-          class="border-dh-black flex h-fit min-h-10 w-full flex-row flex-wrap items-center gap-3 border-2 bg-white px-4 py-2"
+          class="border-dh-black flex h-fit min-h-10 w-full flex-row flex-wrap items-center gap-3 border-2 bg-white px-2 py-2"
           onfocus={() => {
-            reason ? reason.focus() : "";
+            if (reason) reason.focus();
           }}
         >
           {#each $chips as chip (chip[0])}
@@ -177,7 +176,7 @@
               >{chip[1]}<button
                 type="button"
                 class="pr-3 pl-1"
-                onmousedown={(ev) => {
+                onmousedown={() => {
                   chips.deleteChip(chip[0]);
                 }}>x</button
               ></span
@@ -222,7 +221,7 @@
         name="message"
         rows="3.6"
         style="resize: none"
-        class="border-dh-black pointer-events-auto border-2 pl-1"
+        class="border-dh-black pointer-events-auto border-2 pl-2"
         maxlength="240"
         required></textarea>
       <small

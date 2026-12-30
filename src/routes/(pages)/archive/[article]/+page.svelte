@@ -1,37 +1,17 @@
 <script lang="ts">
   import Sidebar from "#lib/components/sidebar/sidebar.svelte";
   import type { Props } from "#lib/models/prop.model.ts";
+  // @ts-expect-error — see DOCS/ci.md
   import type { PageData } from "./$houdini";
-  import type { IArticleMedia } from "#lib/models/article.model.ts";
-  import { getMedia } from "#lib/util/sanity.util.ts";
   import { onMount } from "svelte";
 
   let { data }: Props<PageData> = $props();
   let { Article } = $derived(data);
   // let article = $derived($Article.data?.allArticle[0]);
-  let paragraphMedia: Array<IArticleMedia> = $state([]);
-
-  let center = $state(20);
-
-  async function loadMedia(ref: string, key: string) {
-    const { res } = await getMedia(ref);
-
-    paragraphMedia.push({
-      contentUrl: res[0].contentUrl,
-      description: res[0].description,
-      title: res[0].title,
-      type: res[0].type,
-      ref: key,
-    });
-  }
-
-  $inspect($Article);
 
   onMount(() => {
     $effect(() => {
       if (!$Article.fetching) {
-        let key: string = "";
-
         // (($Article.data! as any).allArticle[0].paragraph as any[]).map(
         //   (p: any) => {
         //     if (p.style === "normal") {
@@ -75,7 +55,7 @@
 
           {#if $Article.data?.allArticle[0]}
             <div class="w-fit flex-row py-1 pt-2 md:hidden">
-              {#each $Article.data?.allArticle[0].tags as tag, i}
+              {#each $Article.data?.allArticle[0].tags as tag (tag?.tagName)}
                 <!-- TODO! Add tag filter for articles -->
                 <button
                   class="text-dh-white hover:text-dh-orange! hover:cursor-pointer"
@@ -135,7 +115,7 @@
     <div class="flex justify-between gap-y-3 pt-4 sm:flex-col md:flex-row">
       {#if $Article.data?.allArticle[0]}
         <div class="hidden w-fit flex-row gap-3 py-1 md:flex">
-          {#each $Article.data?.allArticle[0].tags as tag, i}
+          {#each $Article.data?.allArticle[0].tags as tag (tag?.tagName)}
             <!-- TODO! Add tag filter for articles -->
             <button
               class="text-dh-white hover:cursor-pointer"
@@ -157,8 +137,8 @@
       {/if}
 
       {#if $Article.data?.allArticle[0].links}
-        <ul class=" w-fit gap-x-4 sm:grid sm:grid-flow-col">
-          {#each $Article.data?.allArticle[0].links as link}
+        <ul class="m-auto w-fit gap-x-4 sm:grid sm:grid-flow-col md:mr-px">
+          {#each $Article.data?.allArticle[0].links as link (link?.url)}
             <li>
               <a target="_blank" href={link?.url}>
                 <img

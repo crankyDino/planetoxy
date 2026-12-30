@@ -29,7 +29,7 @@
 </h3>
 <Sidebar />
 <!-- {#if !data} -->
-{#each Articles as post}
+{#each Articles as post (post.title)}
   <a href="/blog/{post.title}" class="block w-full min-w-fit">
     <div
       class="blog__item__block flex h-fit w-[80vw] flex-row pt-6 pl-[4vw] lg:w-[90vw] xl:w-[66vw]"
@@ -62,7 +62,7 @@
             class=" relative col-span-4 flex items-center justify-between pb-1 pl-3 text-white"
           >
             <div class="flex items-center gap-2 text-center">
-              {#each post.tags as tag, i}
+              {#each post.tags as tag, i (tag)}
                 <p
                   class="text-dh-white font-space-mono max-w-fit min-w-fit overflow-hidden text-xs font-thin tracking-wider text-nowrap text-ellipsis sm:text-sm md:text-lg"
                 >

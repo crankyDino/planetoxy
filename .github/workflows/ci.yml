@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [master]
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  PUBLIC_IS_PROD: "false"
+  VITE_SANITY_GQL_API: http://localhost/ci/
+  PUBLIC_EMAILTO: ci@example.com
+  PUBLIC_BLOG_REPO: http://localhost/ci
+  PUBLIC_GH: http://localhost/ci
+  PUBLIC_DH: http://localhost/ci
+  PUBLIC_IG: http://localhost/ci
+  PUBLIC_LINKEDIN: http://localhost/ci
+  PUBLIC_TWITTER: http://localhost/ci
+  GITHUB_API_KEY: ci
+  SANITY_API_KEY: ci
+  SANITY_APP_ID: ci
+  MOONBASE_URL: http://localhost/ci
+  MOONBASE_API_KEY: ci
+  HOMEWORLD_URL: http://localhost/ci
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run test
+      - run: bun run build
+
+  commit-hygiene:
+    name: commit hygiene (no AI attribution trailers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # no Co-Authored-By/Generated-with AI trailers (CLAUDE.md)
+      - name: check commit messages for AI attribution trailers
+        run: |
+          case "${{ github.event_name }}" in
+            pull_request) range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}" ;;
+            *) range="${{ github.event.before }}..${{ github.sha }}" ;;
+          esac
+          if ! git rev-parse "$range" >/dev/null 2>&1; then
+            range="${{ github.sha }}"
+          fi
+          bad=$(git log "$range" --format='%H %B---END---' \
+            | grep -iE 'co-authored-by:.*(claude|anthropic|openai|chatgpt|gpt-[0-9]|copilot|gemini)|generated (with|by).*(claude|anthropic|openai|chatgpt|copilot|gemini)' \
+            || true)
+          if [ -n "$bad" ]; then
+            echo "Commit(s) contain an AI attribution trailer — not allowed (see CLAUDE.md):"
+            echo "$bad"
+            exit 1
+          fi
+
+  quality:
+    name: lint + types (report only)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bunx houdini generate
+      - run: bun run lint
+      - run: bun run check
+        if: success() || failure()
