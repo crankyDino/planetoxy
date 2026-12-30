@@ -3,7 +3,7 @@ export interface IArticle {
   title: string,
   author: string,
   tags: Array<ITag>,
-  paragraphRaw: any
+  paragraphRaw: unknown
   published: Date
 }
 export interface ISlug {

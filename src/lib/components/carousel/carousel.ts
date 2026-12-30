@@ -20,8 +20,7 @@ export function playCarousel(carousel: HTMLDivElement) {
 
     function addAnimation() {
         // add data-animated="true" to every `.carousel` on the page
-        //@ts-ignore
-        carousel.setAttribute("data-animated", true);
+        carousel.setAttribute("data-animated", "true");
 
         // Make an array from the elements within `.carousel-inner`
         const carouselInner = carousel.querySelector(".carousel__content__wrapper");
@@ -34,9 +33,8 @@ export function playCarousel(carousel: HTMLDivElement) {
         // add aria-hidden to it
         // add it into the `.carousel-inner`
         carouselContent.forEach((item) => {
-            const duplicatedItem = item.cloneNode(true);
-            //@ts-ignore
-            duplicatedItem.setAttribute("aria-hidden", true);
+            const duplicatedItem = item.cloneNode(true) as Element;
+            duplicatedItem.setAttribute("aria-hidden", "true");
             carouselInner.append(duplicatedItem);
         });
     }

@@ -1,7 +1,7 @@
 import { writable } from "svelte/store";
 
 function getPath() {
-    const { subscribe, set, update } = writable<String>("/...")
+    const { subscribe, set, update } = writable<string>("/...")
     return {
         subscribe,
         set: (p: string) => set(p),

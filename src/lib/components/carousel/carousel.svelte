@@ -46,7 +46,7 @@
         data-animated={animate}
         class="carousel__content__wrapper relative flex h-96 flex-row flex-wrap items-center justify-center"
       >
-        {#each carouselItems as item, i}
+        {#each carouselItems as item, i (item.link ?? item.contentUrl ?? i)}
           <div
             class="carousel__content shadow-xl -translate-x-[{shift()}] translate-y-[{shift()}] w-[{Math.floor(
               Math.random() * 10,

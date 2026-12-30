@@ -16,10 +16,10 @@
 <section
   class="m-auto my-12 flex flex-col gap-y-12 px-[1.8em] pb-12 sm:w-[80%] md:w-[88%] lg:m-12 lg:w-[60%] xl:m-auto xl:my-12"
 >
-  {#each $Articles.data?.allArticle as any as project}
+  {#each $Articles.data?.allArticle ?? [] as project (project.slug?.current)}
     <a
-      id="projectCard_{project.slug.current}"
-      href="archive/{project.slug.current}"
+      id="projectCard_{project.slug?.current}"
+      href="archive/{project.slug?.current}"
       class="overflow-[unset] project__card grid lg:m-auto xl:w-4/5 2xl:w-full"
     >
       <div
@@ -35,7 +35,7 @@
             class="font-quirkyrobot text-dh-light-gray/50 lg:text-[1.3rem]"
             style="letter-spacing:.2em;"
           >
-            {new Date(project._createdAt).toISOString().split("T")[0]}
+            {new Date(project._createdAt ?? 0).toISOString().split("T")[0]}
           </p>
         </div>
         <div
@@ -51,7 +51,7 @@
           </div>
           <div class="flex flex-row pl-2">
             <p class="hidden lg:block">Date</p>
-            <p>> {new Date(project.brief?.date).getFullYear()}</p>
+            <p>> {new Date(project.brief?.date ?? 0).getFullYear()}</p>
           </div>
         </div>
       </div>

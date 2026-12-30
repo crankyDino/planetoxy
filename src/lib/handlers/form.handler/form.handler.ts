@@ -16,7 +16,7 @@ export function initForm(form: HTMLFormElement): void {
 
         const errLabel = group.querySelector(".form--error") as HTMLElement;
 
-        controller.onblur = (ev) => {
+        controller.onblur = () => {
             if (controller.hasAttribute(validationOptions.hasValue.attribute) && !validationOptions.hasValue.isValid(controller)) {
                 // errLabel.textContent = validationOptions.hasValue.errorMsg(controller, controller.labels[0]); //dynamic error message
                 validationOptions.hasValue.onError(errLabel);
@@ -27,7 +27,7 @@ export function initForm(form: HTMLFormElement): void {
         }
     })
 
-    validateForm(form, (isValid => {
+    validateForm(form, (() => {
 
     }));
 }

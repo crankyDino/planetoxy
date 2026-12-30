@@ -18,7 +18,7 @@ export async function load({ fetch }) {
         // console.log(Articles);
 
         return { Articles }
-    } catch (e) {
+    } catch {
         error(404, `Could not fetch blog posts`)
     }
 }

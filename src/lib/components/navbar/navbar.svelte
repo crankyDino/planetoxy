@@ -4,7 +4,7 @@
   let pageTop: number = $state(0);
   let pageTopPrev: number = 0;
   let pageTitle: string = $derived(page.url.pathname || "nowhere");
-  function byeBye(ev: UIEvent) {
+  function byeBye() {
     if (pageTop < pageTopPrev) {
       navbar.style.top = "0";
     } else {

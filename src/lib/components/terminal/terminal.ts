@@ -52,7 +52,6 @@ function newLine({ terminal_input, terminal_input_area, parent, response = "" }:
 }
 
 
-let history: Array<string> = []
 /**
  * Helps scroll into view i guess...?
  * 

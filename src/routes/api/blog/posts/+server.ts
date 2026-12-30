@@ -17,7 +17,7 @@ async function fetchBlogPosts() {
     const allBlog = await fetch(PUBLIC_BLOG_REPO + "/contents", { headers });
 
     const repo: Array<IRepo> = JSON.parse(await allBlog.text()) satisfies Array<IRepo>;
-    let posts: Array<TPostMeta> = [];
+    const posts: Array<TPostMeta> = [];
     const req: Promise<string>[] = repo.filter((r) => !r.path.startsWith(".") && r.download_url).map(async (r) => (await fetch(r.download_url)).text());
 
     await Promise.all(req).then(async (res) => {
@@ -35,7 +35,7 @@ async function fetchBlogPosts() {
                 return;
             }
 
-            const meta: TPostMeta = (response.data as any).fm satisfies TPostMeta;
+            const meta: TPostMeta = (response.data as { fm: TPostMeta }).fm;
 
             meta.url = repo.find((x) => x.name.split(".md")[0] === meta.title)?.download_url ?? null;
 

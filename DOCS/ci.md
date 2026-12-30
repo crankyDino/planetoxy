@@ -14,8 +14,8 @@ Test every PR; no deploy if tests fail.
 - [x] CI workflow + deploy gate
 - [x] Contract test
 - [x] `@eslint/js`, ignore generated code
-- [ ] Clear 87 lint errors
-- [ ] Clear 7 type errors
+- [x] Clear 87 lint errors (see DOCS/lint-fixes.md)
+- [ ] Clear 7 type errors (now 1 — `vite.config.ts` `maxParallelFileOps`)
 - [ ] Make lint + types blocking
 - [ ] Branch protection
 - [x] Deploy: no PR trigger, `master` ref only

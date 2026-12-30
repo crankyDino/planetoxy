@@ -9,7 +9,7 @@
   class="text-dh-green sticky top-0 z-50 flex w-full flex-row bg-[#292929] text-xs md:text-sm"
 >
   <p class=" pr-1 pb-1 pl-2 text-nowrap lg:pl-8">
-    guest@<a href="/">home</a>{path ?? "/..."}{">"}
+    guest@<a href="/">home</a>{path ?? "/..."}&gt;
   </p>
   <input
     bind:this={command}

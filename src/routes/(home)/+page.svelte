@@ -9,8 +9,8 @@
 
   let { data }: Props<PageData> = $props();
 
-  let dialog: any;
-  let cvDialog: any;
+  let dialog: ContactDialog;
+  let cvDialog: ContactDialog;
 
   let carouselContent = $state(Array<ICarouselItem>());
 

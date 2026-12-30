@@ -6,10 +6,7 @@
     bindSubmit,
     type TContactVariant,
   } from "./contact-dialog";
-  import {
-    dialogState,
-    type TDialogState,
-  } from "#lib/handlers/dialog.handler/dialog.handler.ts";
+  import { dialogState } from "#lib/handlers/dialog.handler/dialog.handler.ts";
   import { initForm } from "#lib/handlers/form.handler/form.handler.ts";
   import { EMAIL_LIMITS } from "#lib/shared/email-limits.ts";
 
@@ -18,7 +15,6 @@
   const isCv = $derived(variant === "cv");
   const prefix = $derived(isCv ? "cv" : "hmu");
 
-  let pos: TDialogState = $state("closed");
   let dialog = $state<HTMLDialogElement>();
   let form: HTMLFormElement;
   let reason: HTMLInputElement | null = $state(null);
@@ -167,12 +163,11 @@
         <label class="text-dh-black text-sm" for="hmuReason" title="reason"
           >Reason</label
         >
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
         <div
           id="hmuReasonList"
           class="border-dh-black flex h-fit min-h-10 w-full flex-row flex-wrap items-center gap-3 border-2 bg-white px-2 py-2"
           onfocus={() => {
-            reason ? reason.focus() : "";
+            if (reason) reason.focus();
           }}
         >
           {#each $chips as chip (chip[0])}
@@ -181,7 +176,7 @@
               >{chip[1]}<button
                 type="button"
                 class="pr-3 pl-1"
-                onmousedown={(ev) => {
+                onmousedown={() => {
                   chips.deleteChip(chip[0]);
                 }}>x</button
               ></span
