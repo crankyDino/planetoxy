@@ -83,7 +83,7 @@
           type="text"
           id="{prefix}Firstname"
           name="Firstname"
-          class="border-dh-black pointer-events-auto w-full border-2 px-4 py-2"
+          class="border-dh-black pointer-events-auto w-full border-2 px-2 py-2"
           maxlength="20"
           minlength="3"
           required
@@ -106,7 +106,7 @@
           type="text"
           id="{prefix}Lastname"
           name="Lastname"
-          class="border-dh-black pointer-events-auto w-full border-2 px-4 py-2"
+          class="border-dh-black pointer-events-auto w-full border-2 px-2 py-2"
           maxlength="20"
           minlength="3"
           required
@@ -130,7 +130,7 @@
         type="email"
         name="email"
         maxlength={EMAIL_LIMITS.email}
-        class="border-dh-black pointer-events-auto border-2 px-4 py-2"
+        class="border-dh-black pointer-events-auto border-2 px-2 py-2"
         required
       />
       <small
@@ -151,7 +151,7 @@
           id="cvCompany"
           type="text"
           name="Company"
-          class="border-dh-black pointer-events-auto border-2 px-4 py-2"
+          class="border-dh-black pointer-events-auto border-2 px-2 py-2"
           maxlength="50"
           required
         />
@@ -170,7 +170,7 @@
         <!-- svelte-ignore a11y_no_static_element_interactions -->
         <div
           id="hmuReasonList"
-          class="border-dh-black flex h-fit min-h-10 w-full flex-row flex-wrap items-center gap-3 border-2 bg-white px-4 py-2"
+          class="border-dh-black flex h-fit min-h-10 w-full flex-row flex-wrap items-center gap-3 border-2 bg-white px-2 py-2"
           onfocus={() => {
             reason ? reason.focus() : "";
           }}
@@ -226,7 +226,7 @@
         name="message"
         rows="3.6"
         style="resize: none"
-        class="border-dh-black pointer-events-auto border-2 pl-1"
+        class="border-dh-black pointer-events-auto border-2 pl-2"
         maxlength="240"
         required></textarea>
       <small
