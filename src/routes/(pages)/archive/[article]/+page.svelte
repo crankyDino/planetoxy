@@ -1,6 +1,7 @@
 <script lang="ts">
   import Sidebar from "#lib/components/sidebar/sidebar.svelte";
   import type { Props } from "#lib/models/prop.model.ts";
+  // @ts-expect-error — see DOCS/ci.md
   import type { PageData } from "./$houdini";
   import { onMount } from "svelte";
 
