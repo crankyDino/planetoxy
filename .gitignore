@@ -12,6 +12,9 @@ package-lock.json
 .DS_Store
 Thumbs.db
 
+# IDE
+.idea
+
 # Env
 .env
 .env.*
