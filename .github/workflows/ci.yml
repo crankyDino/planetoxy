@@ -38,6 +38,32 @@ jobs:
       - run: bun run test
       - run: bun run build
 
+  commit-hygiene:
+    name: commit hygiene (no AI attribution trailers)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # no Co-Authored-By/Generated-with AI trailers (CLAUDE.md)
+      - name: check commit messages for AI attribution trailers
+        run: |
+          case "${{ github.event_name }}" in
+            pull_request) range="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}" ;;
+            *) range="${{ github.event.before }}..${{ github.sha }}" ;;
+          esac
+          if ! git rev-parse "$range" >/dev/null 2>&1; then
+            range="${{ github.sha }}"
+          fi
+          bad=$(git log "$range" --format='%H %B---END---' \
+            | grep -iE 'co-authored-by:.*(claude|anthropic|openai|chatgpt|gpt-[0-9]|copilot|gemini)|generated (with|by).*(claude|anthropic|openai|chatgpt|copilot|gemini)' \
+            || true)
+          if [ -n "$bad" ]; then
+            echo "Commit(s) contain an AI attribution trailer — not allowed (see CLAUDE.md):"
+            echo "$bad"
+            exit 1
+          fi
+
   quality:
     name: lint + types (report only)
     runs-on: ubuntu-latest

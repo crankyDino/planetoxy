@@ -3,8 +3,6 @@ name: Build + Publish
 on:
   push:
     branches: [master]
-  pull_request:
-    branches: [master]
   workflow_dispatch:
 
 jobs:
@@ -13,6 +11,7 @@ jobs:
 
   build-deploy:
     needs: test
+    if: github.ref == 'refs/heads/master'
     runs-on: self-hosted
     timeout-minutes: 20
     environment: prod
@@ -48,7 +47,6 @@ jobs:
         run: nice -n 10 bun run build
 
       - name: Deploy to Prod
-        if: github.event_name != 'pull_request'
         run: |
           mkdir -p /var/www/html/planetoxy
           rsync -a --delete ./build/ /var/www/html/planetoxy/

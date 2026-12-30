@@ -8,6 +8,7 @@ Test every PR; no deploy if tests fail.
 - Blocking: tests, build. Report only: lint, type check.
 - Deploy workflow: master + manual only. PR code never on self-hosted runner.
 - Contract fixture `email-contract.json`, identical copy in moonbase.
+- Commit hygiene job: blocks on AI attribution trailers (Co-Authored-By/Generated-with) in commit range.
 
 ## To-Do
 - [x] CI workflow + deploy gate
@@ -17,3 +18,7 @@ Test every PR; no deploy if tests fail.
 - [ ] Clear 7 type errors
 - [ ] Make lint + types blocking
 - [ ] Branch protection
+- [x] Deploy: no PR trigger, `master` ref only
+- [x] Commit trailer check
+- [ ] Secret scan + workflow lint
+- [ ] Fork PR approval for self-hosted runner
